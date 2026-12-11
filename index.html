@@ -66,13 +66,13 @@
 </head>
 <body>
 <main id="scene">
-  <h1>🎂 Chúc mừng sinh nhật<span>Minh Thy! ✨</span></h1>
+  <h1>Chúc mừng sinh nhật<span>Minh Thy! ✨</span></h1>
   <div class="cake">
     <button class="candle" id="candle" aria-label="Thổi nến"></button>
     <div class="t1"></div><div class="t2"></div>
   </div>
   <p class="hint" id="hint">Ước một điều, rồi bấm vào ngọn nến nha 🕯️</p>
-  <p class="wish">Chúc bạn tuổi mới thật nhiều niềm vui, sức khoẻ,hạnh phúc bên gia đình  và chúc cho mọi điều mong ước đều thành hiện thực! 💖</p>
+  <p class="wish">Chúc bạn tuổi mới thật nhiều niềm vui, sức khoẻ và mọi điều mong ước đều thành hiện thực! 💖</p>
   <button class="btn" id="open">Mình có một lời mời cho bạn 💌</button>
 </main>
 
@@ -89,7 +89,7 @@
     </section>
 
     <section class="step" id="s2">
-      <h2>Bạn có muốn đi chơi với mình không? 🥺</h2>
+      <h2> Hẹn kèo di chơi thoi fen ơi! </h2>
       <p id="when"></p>
       <div class="answers">
         <button class="btn" id="yes">Có chứ! 💖</button>
@@ -151,8 +151,8 @@
     step("s2");
   };
 
-  // Nút "Không" chạy trốn
-  const taunts = ["Hihi trượt rồi! 🙈", "Thử lại xem nào~", "Bấm 'Có chứ!' đi mà 🥺"];
+
+  const taunts = ["Không có lựa chọn này.", "Đừng cố nữa.", "Chọn lại đi.", "Bấm Có."];
   let n = 0;
   function dodge(e) {
     e.preventDefault();
