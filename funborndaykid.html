@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chúc mừng sinh nhật Lan Anh!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #ffe9f3; --pink: #ff8fb8; --deep: #e2528a; --lav: #c9b8ff; --sun: #ffd66b; --ink: #5b3a6b; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 24px; text-align: center;
+    background: var(--bg) radial-gradient(#fff 2px, transparent 2px) 0 0 / 26px 26px;
+    color: var(--ink); font-family: "Baloo 2", "Comic Sans MS", sans-serif; font-weight: 500;
+  }
+  main { position: relative; z-index: 2; max-width: 520px; }
+  h1 { font-size: clamp(1.8rem, 7vw, 3rem); font-weight: 800; line-height: 1.2; color: var(--deep); text-shadow: 0 3px 0 #fff; }
+  h1 span { display: block; font-size: 1.3em; color: #8f6bff; }
+
+  /* Bánh kem + nến */
+  .cake { position: relative; width: 220px; margin: 64px auto 12px; }
+  .cake div { margin: 0 auto; border-top: 14px solid #fff; }
+  .t1 { width: 140px; height: 54px; background: var(--pink); border-radius: 22px 22px 6px 6px; }
+  .t2 { width: 220px; height: 68px; background: var(--lav); border-radius: 22px 22px 26px 26px; box-shadow: 0 8px 0 #f4b6d2; }
+  .candle { position: absolute; left: 50%; top: -62px; width: 40px; height: 90px; margin-left: -20px; border: 0; background: none; cursor: pointer; }
+  .candle::after { content: ""; position: absolute; bottom: 0; left: 14px; width: 12px; height: 44px; border-radius: 6px; background: repeating-linear-gradient(-45deg, #fff 0 8px, var(--pink) 8px 16px); }
+  .candle::before {
+    content: ""; position: absolute; bottom: 44px; left: 11px; width: 18px; height: 30px;
+    background: radial-gradient(circle at 50% 70%, #fff 0 25%, var(--sun) 50%, #ff9a3c);
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; box-shadow: 0 0 24px 8px rgba(255, 190, 80, .5);
+    animation: flicker .18s infinite alternate; transition: opacity .3s;
+  }
+  .out .candle::before { opacity: 0; animation: none; }
+  @keyframes flicker { to { transform: rotate(4deg) scaleY(1.1); } }
+
+  .hint { margin-top: 16px; font-size: 1.1rem; color: var(--deep); }
+  .wish { margin-top: 8px; font-size: 1.2rem; opacity: 0; transition: opacity .6s; }
+  .out .wish { opacity: 1; }
+
+  .btn {
+    margin-top: 14px; padding: 8px 26px; border: 0; border-radius: 999px; cursor: pointer;
+    font: 800 1rem "Baloo 2", "Comic Sans MS", sans-serif;
+    background: var(--deep); color: #fff; box-shadow: 0 4px 0 #b83a6c;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #b83a6c; }
+  .btn.alt { background: #fff; color: var(--deep); box-shadow: 0 4px 0 #f4b6d2; }
+  #open { display: none; }
+  .out #open { display: inline-block; }
+
+  /* Hộp thoại mời đi chơi */
+  .modal { position: fixed; inset: 0; z-index: 10; display: none; place-items: center; padding: 20px; background: rgba(91, 58, 107, .7); }
+  .modal.show { display: grid; }
+  .card { width: 100%; max-width: 380px; padding: 28px 24px; background: #fff; border: 4px dashed var(--pink); border-radius: 28px; }
+  .card h2 { font-size: 1.6rem; font-weight: 800; line-height: 1.2; color: var(--deep); }
+  .step { display: none; }
+  .step.active { display: block; }
+  label { display: block; margin-top: 14px; text-align: left; font-weight: 800; }
+  input { width: 100%; margin-top: 4px; padding: 9px 14px; border: 2px solid var(--lav); border-radius: 14px; background: #fff8fc; color: var(--ink); font: inherit; }
+  .msg { min-height: 1.4em; margin-top: 10px; color: var(--deep); font-weight: 800; }
+  .answers { display: flex; justify-content: center; gap: 16px; min-height: 70px; margin-top: 14px; }
+  #yes { transition: transform .2s; }
+  #no { background: var(--lav); color: var(--ink); box-shadow: 0 4px 0 #a595e6; z-index: 30; }
+
+  canvas { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+</style>
+</head>
+<body>
+<main id="scene">
+  <h1>🎂 Chúc mừng sinh nhật<span>Minh Thy! ✨</span></h1>
+  <div class="cake">
+    <button class="candle" id="candle" aria-label="Thổi nến"></button>
+    <div class="t1"></div><div class="t2"></div>
+  </div>
+  <p class="hint" id="hint">Ước một điều, rồi bấm vào ngọn nến nha 🕯️</p>
+  <p class="wish">Chúc bạn tuổi mới thật nhiều niềm vui, sức khoẻ,hạnh phúc bên gia đình  và chúc cho mọi điều mong ước đều thành hiện thực! 💖</p>
+  <button class="btn" id="open">Mình có một lời mời cho bạn 💌</button>
+</main>
+
+<div class="modal" id="modal">
+  <div class="card">
+    <section class="step active" id="s1">
+      <h2>Chọn ngày mình đi chơi nha 📅</h2>
+      <label>Ngày <input type="date" id="date"></label>
+      <label>Giờ <input type="time" id="time" value="18:00"></label>
+      <label>Đi đâu? (không bắt buộc) <input type="text" id="place" maxlength="60"></label>
+      <p class="msg" id="err"></p>
+      <button class="btn" id="next">Tiếp tục</button>
+      <button class="btn alt" data-close>Để sau</button>
+    </section>
+
+    <section class="step" id="s2">
+      <h2>Bạn có muốn đi chơi với mình không? 🥺</h2>
+      <p id="when"></p>
+      <div class="answers">
+        <button class="btn" id="yes">Có chứ! 💖</button>
+        <button class="btn" id="no">Không 🙈</button>
+      </div>
+      <p class="msg" id="taunt"></p>
+    </section>
+
+    <section class="step" id="s3">
+      <h2>Hẹn gặp bạn nhé! 🎉</h2>
+      <p class="msg" id="summary" style="font-size:1.15rem"></p>
+      <button class="btn alt" data-close>Đóng</button>
+    </section>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const cv = $("confetti"), ctx = cv.getContext("2d");
+  let bits = [];
+
+  // Pháo giấy
+  function burst() {
+    cv.width = innerWidth; cv.height = innerHeight;
+    for (let i = 0; i < 150; i++) bits.push({
+      x: innerWidth / 2, y: innerHeight * .45, vx: (Math.random() - .5) * 16, vy: -Math.random() * 14 - 4,
+      c: ["#ff8fb8", "#c9b8ff", "#ffd66b", "#9be8cf"][i % 4]
+    });
+    (function tick() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      bits.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, 8, 5); });
+      bits = bits.filter(p => p.y < cv.height);
+      if (bits.length) requestAnimationFrame(tick); else ctx.clearRect(0, 0, cv.width, cv.height);
+    })();
+  }
+
+  // Thổi nến
+  $("candle").onclick = () => {
+    $("scene").classList.add("out");
+    $("hint").textContent = "Điều ước đã bay lên trời rồi! ✨";
+    burst();
+  };
+
+  // Hộp thoại
+  const today = new Date().toLocaleDateString("en-CA");
+  $("date").min = today;
+  const step = id => document.querySelectorAll(".step").forEach(s => s.classList.toggle("active", s.id === id));
+  const close = () => $("modal").classList.remove("show");
+  $("open").onclick = () => $("modal").classList.add("show");
+  document.querySelectorAll("[data-close]").forEach(b => b.onclick = close);
+
+  const prettyDate = () => new Date($("date").value + "T00:00").toLocaleDateString("vi-VN",
+    { weekday: "long", day: "numeric", month: "numeric", year: "numeric" });
+
+  $("next").onclick = () => {
+    if (!$("date").value || $("date").value < today) { $("err").textContent = "Chọn một ngày từ hôm nay trở đi nhé."; return; }
+    $("when").textContent = prettyDate() + " lúc " + $("time").value;
+    step("s2");
+  };
+
+  // Nút "Không" chạy trốn
+  const taunts = ["Hihi trượt rồi! 🙈", "Thử lại xem nào~", "Bấm 'Có chứ!' đi mà 🥺"];
+  let n = 0;
+  function dodge(e) {
+    e.preventDefault();
+    const no = $("no");
+    no.style.position = "fixed";
+    no.style.left = Math.random() * (innerWidth - no.offsetWidth - 20) + 10 + "px";
+    no.style.top = Math.random() * (innerHeight - no.offsetHeight - 20) + 10 + "px";
+    $("taunt").textContent = taunts[n++ % taunts.length];
+    $("yes").style.transform = "scale(" + Math.min(1 + n * .07, 1.7) + ")";
+  }
+  ["pointerenter", "pointerdown", "touchstart", "focus", "click"].forEach(ev => $("no").addEventListener(ev, dodge, { passive: false }));
+
+  // Chỉ chọn được "Có"
+  $("yes").onclick = () => {
+    $("no").style.display = "none";
+    const place = $("place").value.trim();
+    $("summary").textContent = "Hẹn bạn " + prettyDate() + ", lúc " + $("time").value + (place ? ", tại " + place : "") + ".";
+    step("s3");
+    burst();
+  };
+</script>
+</body>
+</html>
